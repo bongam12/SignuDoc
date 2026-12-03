@@ -97,7 +97,7 @@ export function VerifyForm() {
         <input
           accept="application/pdf,.pdf"
           aria-label="PDF to verify"
-          className="mx-auto mt-4 block max-w-full text-sm text-(--secondary) file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-xl file:border-0 file:bg-(--accent) file:px-4 file:text-sm file:font-bold file:text-white hover:file:bg-(--accent-hover)"
+          className="mx-auto mt-4 block max-w-full text-sm text-(--secondary) file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-xl file:border-0 file:bg-(--accent) file:px-4 file:text-sm file:font-bold file:text-(--on-accent) hover:file:bg-(--accent-hover)"
           // One file at a time, so a verdict cannot land on the wrong one.
           disabled={isChecking}
           onChange={handleFile}

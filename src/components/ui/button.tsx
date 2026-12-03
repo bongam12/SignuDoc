@@ -53,11 +53,13 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot.Root : "button";
+  // Text on the accent follows --on-accent (white unless a site theme changes
+  // it); text on red stays white.
   const resolvedStyle =
     variant === "default" || variant === "destructive"
       ? {
           ...style,
-          color: "#fff",
+          color: variant === "default" ? "var(--on-accent)" : "#fff",
         }
       : style;
 
