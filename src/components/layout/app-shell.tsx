@@ -66,7 +66,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 bg-[rgba(243,244,248,0.86)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 bg-(--header-wash) backdrop-blur-md">
         <div className="page-width flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 sm:py-4">
           <div className="flex min-w-0 items-center gap-7">
             <Brand href="/" />
@@ -88,7 +88,7 @@ export function AppShell({
             <DropdownMenuTrigger asChild>
               <button
                 aria-label={`Account menu for ${user.name}`}
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffd9c2] text-[0.8125rem] font-bold text-[#7a3412] transition hover:ring-4 hover:ring-[rgba(28,29,43,0.06)]"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-(--avatar-bg) text-[0.8125rem] font-bold text-(--avatar-fg) transition hover:ring-4 hover:ring-(--ring-soft)"
                 type="button"
               >
                 {initials}
@@ -183,8 +183,8 @@ function AppNavLink({
       className={cn(
         "inline-flex min-h-9 shrink-0 items-center rounded-[0.625rem] px-3.5 text-sm transition",
         isActive
-          ? "bg-white font-bold text-(--fg) shadow-(--shadow-xs)"
-          : "font-semibold text-(--secondary) hover:bg-[rgba(255,255,255,0.6)] hover:text-(--fg)",
+          ? "bg-(--paper) font-bold text-(--fg) shadow-(--shadow-xs)"
+          : "font-semibold text-(--secondary) hover:bg-(--nav-hover) hover:text-(--fg)",
       )}
       href={item.href}
     >

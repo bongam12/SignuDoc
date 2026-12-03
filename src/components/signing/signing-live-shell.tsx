@@ -818,7 +818,7 @@ export function SigningLiveShell({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 bg-[rgba(243,244,248,0.88)] backdrop-blur-md">
+      <header className="sticky top-0 z-20 bg-(--header-wash-strong) backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 items-center gap-5">
             <Brand href="/" />
@@ -1429,7 +1429,7 @@ function SigningToolbarStatus({
         className={`inline-flex size-6 items-center justify-center rounded-full ${
           remainingFields === 0
             ? "bg-(--success-soft) text-(--success)"
-            : "bg-(--accent) text-white"
+            : "bg-(--accent) text-(--on-accent)"
         }`}
       >
         {remainingFields === 0 ? (

@@ -1061,7 +1061,7 @@ function PrepareLiveShellContent({
                     })}
 
                     {armedTool ? (
-                      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-11 rounded-2xl bg-white/95 px-4 py-3 shadow-(--shadow-lift) ring-1 ring-[rgb(var(--accent-rgb)/0.18)] sm:inset-x-6 sm:bottom-6">
+                      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-11 rounded-2xl bg-(--paper)/95 px-4 py-3 shadow-(--shadow-lift) ring-1 ring-[rgb(var(--accent-rgb)/0.18)] sm:inset-x-6 sm:bottom-6">
                         <p className="text-[0.8125rem] font-bold text-(--accent-ink)">
                           Ready to place
                         </p>
@@ -1138,13 +1138,13 @@ function PrepareLiveShellContent({
         <div className="fixed inset-0 z-40 lg:hidden">
           <button
             aria-label="Close field tools"
-            className="absolute inset-0 bg-[rgba(28,29,43,0.32)]"
+            className="absolute inset-0 bg-(--overlay)"
             onClick={() => setIsMobileToolsOpen(false)}
             type="button"
           />
           <div
             aria-label="Field tools"
-            className="absolute inset-x-0 bottom-0 rounded-t-[1.75rem] bg-white px-4 py-5 shadow-[0_-24px_60px_rgba(28,29,43,0.18)]"
+            className="absolute inset-x-0 bottom-0 rounded-t-[1.75rem] bg-(--paper) px-4 py-5 shadow-[0_-24px_60px_rgba(28,29,43,0.18)]"
             role="dialog"
           >
             <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-(--surface-strong)" />
@@ -1205,7 +1205,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       aria-pressed={isActive}
       className={`flex min-h-12 items-center gap-3 rounded-[0.875rem] px-2.5 text-left text-sm font-bold transition ${
         isActive
-          ? "bg-(--accent) text-white shadow-(--shadow-sm)"
+          ? "bg-(--accent) text-(--on-accent) shadow-(--shadow-sm)"
           : "bg-(--surface) text-(--fg) hover:bg-(--accent-softer) hover:text-(--accent-ink)"
       }`}
       onClick={onSelect}
@@ -1214,7 +1214,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       <span
         aria-hidden="true"
         className={`inline-flex size-8 shrink-0 items-center justify-center rounded-[0.625rem] ${
-          isActive ? "bg-white/20 text-white" : "bg-white text-(--accent)"
+          isActive ? "bg-(--on-accent)/20 text-(--on-accent)" : "bg-(--paper) text-(--accent)"
         }`}
       >
         <Icon className="size-4" strokeWidth={2.2} />
@@ -1222,7 +1222,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       <span className="flex-1">{tool.label}</span>
       <span
         className={`pr-1.5 text-xs font-semibold ${
-          isActive ? "text-white/85" : "text-(--tertiary)"
+          isActive ? "text-(--on-accent)/85" : "text-(--tertiary)"
         }`}
       >
         {isActive ? "Placing" : "Place"}
@@ -1367,7 +1367,7 @@ function SaveStatusIndicator({
         aria-hidden="true"
         className={`inline-flex size-5 items-center justify-center rounded-full ${
           isError
-            ? "bg-white text-(--danger)"
+            ? "bg-(--paper) text-(--danger)"
             : isSaving
               ? "text-(--secondary)"
               : "bg-(--success-soft) text-(--success)"
@@ -1600,7 +1600,7 @@ function FieldEditor({
         ) : null}
 
         <Button
-          className="w-full bg-(--danger-soft) text-(--danger) hover:bg-[#fbd9d6]"
+          className="w-full bg-(--danger-soft) text-(--danger) hover:bg-(--danger-soft-hover)"
           onClick={onDelete}
           type="button"
           variant="ghost"

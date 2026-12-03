@@ -169,7 +169,7 @@ export function DashboardDocumentsPanel({
           })}
         </div>
 
-        <label className="flex min-h-[2.625rem] w-full items-center gap-2.5 rounded-xl bg-white px-3.5 text-(--tertiary) transition focus-within:ring-3 focus-within:ring-ring/50 lg:w-[19rem]">
+        <label className="flex min-h-[2.625rem] w-full items-center gap-2.5 rounded-xl bg-(--paper) px-3.5 text-(--tertiary) transition focus-within:ring-3 focus-within:ring-ring/50 lg:w-[19rem]">
           <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
           <input
             aria-label="Search by title or email..."
@@ -247,7 +247,7 @@ function EnvelopeCard({
 }) {
   const content = (
     <>
-      <span className="flex h-52 items-center justify-center rounded-2xl bg-(--surface) p-3.5 transition group-hover:bg-[#f0f0f6]">
+      <span className="flex h-52 items-center justify-center rounded-2xl bg-(--surface) p-3.5 transition group-hover:bg-(--surface-hover)">
         {interactive ? (
           <DocumentThumbnail envelopeId={envelope.id} title={envelope.title} />
         ) : (

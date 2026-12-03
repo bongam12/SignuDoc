@@ -12,7 +12,7 @@
   --color-popover: var(--paper-raised);
   --color-popover-foreground: var(--fg);
   --color-primary: var(--accent);
-  --color-primary-foreground: #ffffff;
+  --color-primary-foreground: var(--on-accent);
   --color-secondary: var(--surface);
   --color-secondary-foreground: var(--fg);
   --color-muted: var(--surface);
@@ -97,6 +97,97 @@
   --signer-4: #047857;
   --signer-4-tint: rgba(5, 150, 105, 0.12);
   --radius: 0.75rem;
+  /*
+   * Colors that used to be written into components. Each default is the
+   * value that was there, so the default look is unchanged; a site theme
+   * (below) can replace them.
+   */
+  --on-accent: #ffffff;
+  --skeleton: #eeeff4;
+  --surface-hover: #f0f0f6;
+  --danger-soft-hover: #fbd9d6;
+  --button-soft-hover: #ddd8fb;
+  --overlay: rgba(28, 29, 43, 0.32);
+  --ring-soft: rgba(28, 29, 43, 0.06);
+  --header-wash: rgba(243, 244, 248, 0.86);
+  --header-wash-strong: rgba(243, 244, 248, 0.88);
+  --canvas-header: rgba(255, 255, 255, 0.92);
+  --nav-hover: rgba(255, 255, 255, 0.6);
+  --avatar-bg: #ffd9c2;
+  --avatar-fg: #7a3412;
+}
+
+/*
+ * Site theme "tma" (SITE_THEME=tma): The Matchaba Administration's look,
+ * matching TMA HQ. Dark slate, ivory text and one champagne gold for anything
+ * the person can act on. Documents themselves stay on white paper.
+ *
+ * The selector is more specific than the :root rule the brand color adds, so
+ * the theme's gold wins over a saved brand color.
+ */
+:root[data-theme="tma"] {
+  color-scheme: dark;
+  --page: #12151a;
+  --bg: #12151a;
+  --paper: #1a1e25;
+  --paper-raised: #222730;
+  --fg: #f5f0e6;
+  --secondary: #b4b9c1;
+  --tertiary: #9ba3ae;
+  --placeholder: #7c8490;
+  --accent: #c9a96a;
+  --accent-rgb: 201 169 106;
+  --accent-hover: #d8bd84;
+  --accent-soft: #2e2a22;
+  --accent-soft-hover: #3a3426;
+  --accent-softer: #242320;
+  --accent-ink: #e2cfa3;
+  --on-accent: #12151a;
+  --danger: #e5766c;
+  --danger-hover: #ee968e;
+  --danger-soft: #3a2224;
+  --danger-soft-hover: #4a2a2c;
+  --success: #7db89a;
+  --success-soft: #1f3329;
+  --warning: #d9b36a;
+  --warning-soft: #3a3220;
+  --surface: #20252d;
+  --surface-strong: #2b313b;
+  --surface-hover: #262b33;
+  --shell-surface: #1a1e25;
+  --border: #343b46;
+  --border-strong: #48505c;
+  --border-hover: #5a636f;
+  --hover: rgba(245, 240, 230, 0.06);
+  --shell-wash: #12151a;
+  --canvas-wash: #0e1115;
+  --skeleton: #262b33;
+  --button-soft-hover: #3a3426;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --ring-soft: rgba(245, 240, 230, 0.08);
+  --header-wash: rgba(18, 21, 26, 0.86);
+  --header-wash-strong: rgba(18, 21, 26, 0.88);
+  --canvas-header: rgba(26, 30, 37, 0.92);
+  --nav-hover: rgba(245, 240, 230, 0.06);
+  --avatar-bg: #3a3426;
+  --avatar-fg: #e2cfa3;
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 0 rgba(245, 240, 230, 0.04);
+  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --radius: 0.625rem;
+}
+
+:root[data-theme="tma"] body {
+  font-family:
+    var(--font-tma-ui), "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+:root[data-theme="tma"] :is(h1, h2) {
+  font-family:
+    var(--font-tma-display), "Cormorant Garamond", ui-serif, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 /*
@@ -286,7 +377,7 @@
   }
 
   .pill-neutral {
-    background: #eeeff4;
+    background: var(--skeleton);
     color: var(--secondary);
   }
 

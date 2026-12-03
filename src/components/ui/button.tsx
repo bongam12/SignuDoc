@@ -10,11 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-white [color:#fff] hover:bg-[var(--accent-hover)] hover:text-white hover:[color:#fff]",
+          "bg-primary text-(--on-accent) [color:var(--on-accent)] hover:bg-[var(--accent-hover)] hover:text-(--on-accent) hover:[color:var(--on-accent)]",
         outline:
           "border-[var(--border-strong)] bg-[var(--paper)] text-card-foreground hover:border-[var(--secondary)] hover:bg-[var(--surface)]",
         secondary:
-          "bg-[var(--accent-soft)] text-[var(--accent-ink)] hover:bg-[#ddd8fb]",
+          "bg-[var(--accent-soft)] text-[var(--accent-ink)] hover:bg-(--button-soft-hover)",
         ghost:
           "bg-transparent text-[var(--secondary)] hover:bg-[var(--hover)] hover:text-[var(--fg)]",
         destructive:
