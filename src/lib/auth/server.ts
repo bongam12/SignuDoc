@@ -36,6 +36,7 @@ import {
   type EnvSource,
 } from "../utils/env.ts";
 import { escapeHtml } from "../utils/html.ts";
+import { integrationSessions } from "./integration-sessions.ts";
 import { isRunningSetup } from "./setup-context.ts";
 import { signInEvents } from "./sign-in-events.ts";
 import {
@@ -346,6 +347,9 @@ export function createAppAuth({
     }),
     // After the two-factor plugin: see sign-in-events.ts.
     signInEvents(),
+    // Sessions for one-time sign-in links from another app
+    // (integration-sessions.ts). Server only, never on the HTTP router.
+    integrationSessions(),
     ...(includeNextCookies ? [nextCookies()] : []),
   ];
   return betterAuth({

@@ -85,6 +85,12 @@ function describeEvent(event: SystemAuditEvent): string {
         ? (SIGN_IN_FAILURE_REASONS[metadata.reason] ?? metadata.reason)
         : "";
     case "sign_in_succeeded":
+      if (metadata.method === "integration_link") {
+        return typeof metadata.source === "string"
+          ? `from ${metadata.source}`
+          : "from another app";
+      }
+
       return metadata.secondStep === "backup_code"
         ? "with a backup code"
         : metadata.secondStep === "authenticator"

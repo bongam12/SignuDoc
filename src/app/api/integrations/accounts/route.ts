@@ -19,15 +19,20 @@ import { resolveAppUrl } from "@/lib/utils/env";
 // - An account that exists is marked verified and left otherwise alone.
 // - A new account gets a random password nobody knows, and the person is
 //   emailed SignuDoc's own reset link to choose one before they sign in.
+//   With `notify: false` that email is not sent: for an app whose people
+//   only ever sign in there, and arrive here through a one-time sign-in
+//   link (../login-links/route.ts). They can still ask for a reset link
+//   from the sign-in page.
 //
 // The sign-up rule (which email domains may register) stands aside here for
 // the same reason it does during setup: someone with the key is vouching.
 //
-// application/json: { email, name }
+// application/json: { email, name, notify? }
 
 const bodySchema = z.object({
   email: z.string().trim().toLowerCase().email().max(320),
   name: z.string().trim().min(1).max(120),
+  notify: z.boolean().optional(),
 });
 
 type UserRow = { emailVerified: boolean; id: string };
@@ -54,7 +59,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { email, name } = parsed.data;
+  const { email, name, notify } = parsed.data;
   const database = getDb();
 
   try {
@@ -86,14 +91,16 @@ export async function POST(request: Request) {
       [created.user.id],
     );
 
-    const appUrl = resolveAppUrl();
+    if (notify !== false) {
+      const appUrl = resolveAppUrl();
 
-    await getAuth().api.requestPasswordReset({
-      body: {
-        email,
-        redirectTo: appUrl ? new URL("/login", appUrl).toString() : "/login",
-      },
-    });
+      await getAuth().api.requestPasswordReset({
+        body: {
+          email,
+          redirectTo: appUrl ? new URL("/login", appUrl).toString() : "/login",
+        },
+      });
+    }
 
     return NextResponse.json({ status: "created" }, { status: 201 });
   } catch (error) {
